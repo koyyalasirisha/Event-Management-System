@@ -1,0 +1,13 @@
+{
+  "name": "campus-event-portal-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API for the campus event portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.1"
+  }
+}

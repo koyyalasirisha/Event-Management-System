@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Event Portal</title>
+
+<style>
+:root{
+--navy:#12395f;
+--navy-dark:#0a2743;
+--gold:#d8a437;
+--gold-dark:#b9871d;
+--sky:#eef4fb;
+--panel:#ffffff;
+--line:#d8e2ef;
+--text:#1f2f40;
+--muted:#617487;
+--shadow:0 18px 40px rgba(18,57,95,0.12);
+}
+
+*{box-sizing:border-box;}
+body{
+font-family:"Segoe UI",Tahoma,sans-serif;
+margin:0;
+color:var(--text);
+background:
+radial-gradient(circle at top left, rgba(255,255,255,0.95), transparent 28%),
+linear-gradient(180deg,#edf3fa 0%,#f8fbff 48%,#eef6f3 100%);
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(18,57,95,0.96);
+color:white;
+padding:16px 5vw;
+display:flex;justify-content:space-between;align-items:center;
+box-shadow:0 12px 28px rgba(10,39,67,0.2);
+}
+nav button{
+margin-left:10px;
+padding:10px 16px;
+border:none;
+background:rgba(255,255,255,0.12);
+color:white;
+cursor:pointer;
+border-radius:999px;
+font-weight:600;
+transition:background 0.2s ease, transform 0.2s ease;
+}
+nav button:hover{
+background:var(--gold);
+transform:translateY(-1px);
+}
+
+.section{display:none;padding:48px 5vw;}
+.active{display:block;}
+
+.hero{
+min-height:82vh;
+background:linear-gradient(rgba(10,39,67,0.68),rgba(18,57,95,0.72)),
+url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678");
+background-size:cover;background-position:center;
+display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-align:center;
+padding:0 20px;
+border-radius:28px;
+box-shadow:var(--shadow);
+}
+
+.hero h1{
+font-family:Georgia,"Times New Roman",serif;
+font-size:clamp(2.4rem,5vw,4.6rem);
+margin-bottom:14px;
+max-width:12ch;
+}
+
+.hero p{
+max-width:720px;
+font-size:1.1rem;
+line-height:1.8;
+margin:0;
+}
+
+.hero button{
+margin-top:26px;
+padding:14px 28px;
+font-size:16px;
+background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+border:none;
+cursor:pointer;
+border-radius:999px;
+color:white;
+font-weight:700;
+box-shadow:0 14px 26px rgba(216,164,55,0.25);
+}
+
+.container{
+background:var(--panel);
+padding:32px;
+max-width:580px;
+margin:auto;
+border-radius:22px;
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+}
+
+.login-shell{
+max-width:1100px;
+margin:0 auto;
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:28px;
+align-items:stretch;
+}
+
+.login-welcome{
+background:
+linear-gradient(140deg, rgba(10,39,67,0.94), rgba(18,57,95,0.9)),
+radial-gradient(circle at top left, rgba(216,164,55,0.2), transparent 30%);
+border-radius:30px;
+padding:42px;
+color:white;
+box-shadow:var(--shadow);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+min-height:520px;
+}
+
+.login-badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:10px 16px;
+border-radius:999px;
+background:rgba(255,255,255,0.1);
+font-weight:700;
+letter-spacing:0.04em;
+width:max-content;
+}
+
+.login-welcome h2{
+color:white;
+font-family:Georgia,"Times New Roman",serif;
+font-size:clamp(2rem,4vw,3.4rem);
+margin:18px 0 14px;
+max-width:11ch;
+}
+
+.login-welcome p{
+color:rgba(255,255,255,0.82);
+max-width:560px;
+line-height:1.8;
+}
+
+.login-points{
+display:grid;
+gap:14px;
+margin-top:28px;
+}
+
+.login-point{
+padding:16px 18px;
+border-radius:18px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.login-point strong{
+display:block;
+margin-bottom:6px;
+font-size:1rem;
+}
+
+.login-card{
+background:rgba(255,255,255,0.96);
+border:1px solid var(--line);
+border-radius:30px;
+padding:34px;
+box-shadow:var(--shadow);
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.login-logo{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:0 auto 16px;
+border:4px solid rgba(18,57,95,0.08);
+background:#fff url("data:image/jpeg;base64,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") center/74% no-repeat;
+box-shadow:var(--shadow);
+}
+
+.login-card h2{
+margin:0;
+text-align:center;
+font-family:Georgia,"Times New Roman",serif;
+font-size:2rem;
+}
+
+.login-subtitle{
+margin:10px 0 24px;
+text-align:center;
+color:var(--muted);
+line-height:1.7;
+}
+
+.field-label{
+display:block;
+margin-bottom:6px;
+font-weight:700;
+color:var(--navy-dark);
+}
+
+.login-submit{
+width:100%;
+padding:14px 18px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+color:white;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 14px 26px rgba(18,57,95,0.18);
+}
+
+.login-footer{
+margin-top:18px;
+text-align:center;
+color:var(--muted);
+}
+
+.login-footer a{
+color:var(--navy);
+font-weight:700;
+text-decoration:none;
+}
+
+.auth-shell{
+max-width:1120px;
+margin:0 auto;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:24px;
+align-items:start;
+}
+
+.auth-card{
+background:rgba(255,255,255,0.97);
+border:1px solid var(--line);
+border-radius:28px;
+padding:30px;
+box-shadow:var(--shadow);
+}
+
+.auth-card h2{
+margin:0 0 8px;
+font-family:Georgia,"Times New Roman",serif;
+font-size:2rem;
+}
+
+.auth-card p{
+margin:0 0 20px;
+}
+
+.auth-submit{
+width:100%;
+padding:14px 18px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.status-text{
+min-height:24px;
+margin-top:12px;
+text-align:center;
+font-weight:700;
+color:#b42318;
+}
+
+.admin-shell{
+max-width:1180px;
+margin:0 auto;
+display:grid;
+gap:24px;
+}
+
+.admin-hero{
+background:linear-gradient(135deg,#0a2743,#12395f 60%,#1a4d7c);
+border-radius:30px;
+padding:34px;
+color:white;
+box-shadow:var(--shadow);
+}
+
+.admin-hero h2{
+margin:0 0 10px;
+font-family:Georgia,"Times New Roman",serif;
+font-size:2.3rem;
+color:white;
+}
+
+.admin-hero p{
+margin:0;
+max-width:760px;
+color:rgba(255,255,255,0.82);
+}
+
+.admin-grid{
+display:grid;
+grid-template-columns:1.05fr 0.95fr;
+gap:24px;
+}
+
+.admin-panel-card{
+background:#fff;
+border:1px solid var(--line);
+border-radius:26px;
+padding:28px;
+box-shadow:var(--shadow);
+}
+
+.admin-panel-card h3{
+margin-top:0;
+font-family:Georgia,"Times New Roman",serif;
+}
+
+.admin-tools{
+display:grid;
+gap:14px;
+padding:20px;
+background:linear-gradient(180deg,#f8fbff,#eef4fb);
+border:1px solid var(--line);
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.admin-two-col{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+}
+
+.admin-actions{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:8px;
+}
+
+.secondary-btn{
+padding:12px 18px;
+border-radius:14px;
+border:1px solid var(--line);
+background:#fff;
+color:var(--navy-dark);
+font-weight:700;
+cursor:pointer;
+}
+
+.admin-event-list{
+display:grid;
+gap:14px;
+}
+
+.admin-event-item{
+padding:18px;
+border:1px solid var(--line);
+border-radius:18px;
+background:#fbfdff;
+}
+
+.admin-event-item h4{
+margin:0 0 8px;
+color:var(--navy-dark);
+}
+
+.admin-event-item p{
+margin:6px 0;
+}
+
+.admin-event-item button{
+margin-top:10px;
+}
+
+#loginError{
+min-height:24px;
+text-align:center;
+color:#b42318;
+font-weight:700;
+margin-top:12px;
+}
+
+input,select,textarea,button{
+font:inherit;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px 14px;
+margin-top:5px;
+margin-bottom:14px;
+border-radius:12px;
+border:1px solid var(--line);
+background:#f8fbff;
+color:var(--text);
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+
+.event-card{
+background:var(--panel);
+padding:22px;
+border-radius:20px;
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+}
+
+.event-card h3{
+margin-top:0;
+color:var(--navy-dark);
+}
+
+.certificate-container{
+width:min(1100px,100%);
+min-height:720px;
+margin:auto;
+background:
+linear-gradient(135deg,#0d3b76 0 6%, #d8b15b 6% 10%, #f8f3e7 10% 90%, #d8b15b 90% 94%, #0d3b76 94% 100%);
+padding:24px;
+border-radius:28px;
+box-shadow:var(--shadow);
+}
+
+.certificate-sheet{
+position:relative;
+min-height:668px;
+background:
+radial-gradient(circle at 20% 14%, rgba(216,177,91,0.16), transparent 12%),
+radial-gradient(circle at 80% 84%, rgba(216,177,91,0.14), transparent 12%),
+linear-gradient(180deg,#fffdfa 0%, #fff 48%, #fbfcff 100%);
+border:1px solid rgba(13,59,118,0.12);
+overflow:hidden;
+border-radius:18px;
+}
+
+.certificate-sheet::before{
+content:"";
+position:absolute;
+inset:18px;
+border:1px solid rgba(216,177,91,0.45);
+pointer-events:none;
+}
+
+.certificate-sheet::after{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+border-radius:50%;
+border:14px solid rgba(216,177,91,0.08);
+}
+
+.certificate-sheet::after{
+right:44px;
+bottom:22px;
+}
+
+.certificate-layout{
+display:grid;
+grid-template-columns:96px 1fr 96px;
+min-height:668px;
+}
+
+.certificate-side{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px 8px;
+writing-mode:vertical-rl;
+text-orientation:mixed;
+font-family:Georgia,"Times New Roman",serif;
+font-weight:700;
+font-size:0.98rem;
+color:#0d3b76;
+letter-spacing:0.08em;
+text-transform:uppercase;
+}
+
+.certificate-main{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:34px 42px 28px;
+}
+
+.certificate-topline{
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+gap:24px;
+margin-bottom:14px;
+}
+
+.certificate-seal{
+width:96px;
+height:96px;
+border-radius:50%;
+border:3px solid rgba(13,59,118,0.28);
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle at 30% 30%, #fffef7, #eef3fb 76%);
+box-shadow:inset 0 0 0 8px rgba(13,59,118,0.06);
+padding:10px;
+overflow:hidden;
+font-size:0;
+color:transparent;
+background-image:url("data:image/jpeg;base64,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");
+background-size:72%;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+.certificate-seal img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:50%;
+}
+
+.certificate-brand{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.certificate-brand h1{
+margin:0;
+font-size:clamp(2.4rem,5vw,4.8rem);
+letter-spacing:0.12em;
+font-family:Arial,Helvetica,sans-serif;
+font-weight:900;
+}
+
+.certificate-brand .accent{
+color:#eb7d17;
+}
+
+.certificate-brand .primary{
+color:#174c97;
+}
+
+.certificate-address{
+margin:12px 0 18px;
+font-size:0.92rem;
+color:#5a6774;
+max-width:720px;
+}
+
+.certificate-badges{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:12px;
+}
+
+.certificate-badge{
+border:1px solid #dde4ef;
+padding:7px 12px;
+font-size:0.76rem;
+font-weight:700;
+background:#fff;
+color:#617082;
+letter-spacing:0.08em;
+}
+
+.certificate-script{
+font-family:Georgia,"Times New Roman",serif;
+font-size:1rem;
+color:#b97916;
+margin:8px 0 4px;
+letter-spacing:0.35em;
+text-transform:uppercase;
+}
+
+.certificate-body{
+max-width:690px;
+width:100%;
+padding:30px 34px 26px;
+background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(249,251,255,0.98));
+border:1px solid rgba(13,59,118,0.08);
+border-radius:24px;
+box-shadow:0 20px 40px rgba(13,59,118,0.06);
+position:relative;
+}
+
+.certificate-body::before{
+content:"";
+position:absolute;
+left:24px;
+right:24px;
+top:18px;
+height:6px;
+border-top:2px solid rgba(216,177,91,0.55);
+border-bottom:1px solid rgba(13,59,118,0.08);
+}
+
+.certificate-line{
+font-family:Georgia,"Times New Roman",serif;
+font-size:1.08rem;
+font-weight:700;
+color:#174c97;
+margin:12px 0;
+}
+
+.certificate-name{
+font-size:2.15rem;
+font-weight:700;
+color:#8d6d1b;
+margin:14px 0 10px;
+text-transform:uppercase;
+letter-spacing:0.08em;
+line-height:1.3;
+}
+
+.certificate-event{
+font-size:1.7rem;
+font-weight:700;
+color:#0d3b76;
+margin:10px 0;
+line-height:1.35;
+}
+
+.certificate-organizer{
+font-size:1.02rem;
+font-weight:700;
+color:#b97916;
+margin-top:14px;
+letter-spacing:0.04em;
+}
+
+.certificate-date{
+font-size:1.45rem;
+font-family:Georgia,"Times New Roman",serif;
+font-weight:700;
+color:#0d3b76;
+margin-top:16px;
+}
+
+.certificate-signatures{
+width:100%;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+margin-top:auto;
+padding-top:34px;
+align-items:end;
+}
+
+.signature-block{
+text-align:center;
+padding-top:16px;
+border-top:1px solid rgba(13,59,118,0.15);
+}
+
+.signature-mark{
+font-family:"Brush Script MT","Lucida Handwriting",cursive;
+font-size:2rem;
+line-height:1;
+color:#4e5679;
+min-height:40px;
+margin-bottom:10px;
+}
+
+.signature-name{
+font-weight:800;
+font-family:Georgia,"Times New Roman",serif;
+color:#0d3b76;
+font-size:1.15rem;
+}
+
+.signature-role{
+font-weight:700;
+color:#6c7a8c;
+font-size:0.9rem;
+}
+
+.download-btn{
+margin-top:20px;
+padding:12px 22px;
+background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+color:white;
+border:none;
+cursor:pointer;
+border-radius:12px;
+}
+
+h1,h2,h3{
+color:var(--navy-dark);
+}
+
+p{
+color:var(--muted);
+}
+
+#home h1,
+#certificate h1{
+color:white;
+}
+
+#events h2,
+#learning h2,
+#quiz h2,
+#admin h2,
+#login h2,
+#signup h2{
+font-family:Georgia,"Times New Roman",serif;
+font-size:2rem;
+margin-top:0;
+}
+
+#quiz,
+#events,
+#learning,
+#admin,
+#login,
+#signup,
+#certificate{
+background:rgba(255,255,255,0.42);
+}
+
+#adminPanel{
+display:none;
+background:var(--panel);
+max-width:1180px;
+margin:28px auto 0;
+padding:28px;
+border-radius:22px;
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+}
+
+#admin{
+min-height:70vh;
+}
+
+.admin-tools{
+display:grid;
+gap:14px;
+margin-bottom:24px;
+padding:18px;
+background:var(--sky);
+border:1px solid var(--line);
+border-radius:18px;
+}
+
+.section-title{
+max-width:900px;
+margin:0 auto 24px;
+}
+
+.brand-mark{
+font-family:Georgia,"Times New Roman",serif;
+font-size:1.3rem;
+letter-spacing:0.03em;
+}
+
+@media (max-width: 768px){
+.section{padding:32px 18px;}
+nav{
+padding:14px 18px;
+flex-direction:column;
+gap:12px;
+}
+nav > div:last-child{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+}
+nav button{margin-left:0;}
+.hero{min-height:72vh;border-radius:22px;}
+.login-shell{
+grid-template-columns:1fr;
+}
+.login-welcome,
+.login-card{
+min-height:auto;
+padding:24px;
+}
+.auth-shell,
+.admin-grid,
+.admin-two-col{
+grid-template-columns:1fr;
+}
+.certificate-layout{
+grid-template-columns:1fr;
+}
+.certificate-side{
+writing-mode:horizontal-tb;
+padding:16px 18px 0;
+align-items:center;
+}
+.certificate-main{
+padding:24px 18px 26px;
+}
+.certificate-topline{
+flex-direction:column;
+}
+.certificate-signatures{
+grid-template-columns:1fr;
+gap:18px;
+}
+}
+
+@media print{
+@page{
+size:landscape;
+margin:0;
+}
+nav,
+.download-btn{
+display:none !important;
+}
+html,
+body{
+background:white;
+margin:0;
+padding:0;
+overflow:hidden;
+}
+.section{
+display:none !important;
+padding:0;
+margin:0;
+}
+#certificate{
+display:block !important;
+background:white;
+padding:0 !important;
+margin:0 !important;
+width:100vw;
+height:100vh;
+overflow:hidden;
+}
+.certificate-container{
+width:100vw;
+height:100vh;
+max-width:none;
+box-shadow:none;
+border-radius:0;
+padding:8mm;
+background:white;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+.certificate-sheet{
+border:none;
+height:calc(100vh - 16mm);
+min-height:auto;
+overflow:hidden;
+break-inside:avoid;
+page-break-inside:avoid;
+box-sizing:border-box;
+}
+.certificate-layout{
+min-height:100%;
+height:100%;
+}
+.certificate-body{
+padding-top:18px;
+padding-bottom:18px;
+}
+.certificate-name{
+font-size:2.6rem;
+}
+.certificate-event{
+font-size:1.25rem;
+}
+.certificate-signatures{
+padding-top:18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="brand-mark"><b>Campus Event Portal</b></div>
+<div>
+<button onclick="showSection('home')">Home</button>
+<button id="loginNavBtn" onclick="showSection('login')">Login</button>
+<button id="signupNavBtn" onclick="showSection('signup')">Signup</button>
+<button id="eventsNavBtn" onclick="showSection('events')">Events</button>
+<button id="learningNavBtn" onclick="showSection('learning')">My Learning</button>
+<button id="adminNavBtn" onclick="showSection('admin')">Admin</button>
+<button id="logoutNavBtn" onclick="logout()" style="display:none;">Logout</button>
+</div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="hero">
+<h1>Official Campus Events and Certification Portal</h1>
+<p>Register for institutional events, complete assessments, participate in coding activities, and access verified certificates through one official website.</p>
+<button onclick="showSection('signup')">Get Started</button>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+<div class="login-shell">
+<div class="login-welcome">
+<div>
+<div class="login-badge">Student Access Portal</div>
+<h2>Welcome back to Aditya University</h2>
+<p>Login with your registered student account to access events, coding rounds, certificates, and your learning history securely.</p>
+</div>
+<div class="login-points">
+<div class="login-point">
+<strong>Protected Access</strong>
+Only logged-in students can open events, certificates, and learning pages.
+</div>
+<div class="login-point">
+<strong>Personal Dashboard</strong>
+Your certificates and completed activities are connected to your own account.
+</div>
+<div class="login-point">
+<strong>Official Participation Records</strong>
+Access your university-style certificate after successful completion of an event.
+</div>
+</div>
+</div>
+<div class="login-card">
+<div class="login-logo"></div>
+<h2>Student Login</h2>
+<p class="login-subtitle">Enter your registered email and password to continue.</p>
+<label class="field-label" for="loginEmail">Student Email</label>
+<input id="loginEmail" type="email" placeholder="Enter your student email">
+<label class="field-label" for="loginPassword">Password</label>
+<input id="loginPassword" type="password" placeholder="Enter your password">
+<button onclick="login()" class="login-submit">Login to Student Portal</button>
+<p id="loginError"></p>
+<p class="login-footer">New student? <a href="#" onclick="showSection('signup'); return false;">Create account</a></p>
+</div>
+</div>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="section">
+<div class="login-shell">
+<div class="login-welcome">
+<div>
+<div class="login-badge">Student Registration</div>
+<h2>Create your Aditya University student account</h2>
+<p>Register once to access campus events, quizzes, contests, learning records, and official participation certificates through the student portal.</p>
+</div>
+<div class="login-points">
+<div class="login-point">
+<strong>One Student Account</strong>
+Use your registered email and password to sign in anytime.
+</div>
+<div class="login-point">
+<strong>Event Access</strong>
+After registration and login, you can open the events and learning pages securely.
+</div>
+<div class="login-point">
+<strong>Certificate Access</strong>
+Your event participation and certificates are linked to your own student profile.
+</div>
+</div>
+</div>
+<div class="login-card">
+<div class="login-logo"></div>
+<h2>Student Registration</h2>
+<p class="login-subtitle">Fill in your details to create a new student account.</p>
+<label class="field-label" for="name">Student Name</label>
+<input id="name" placeholder="Enter your full name">
+<label class="field-label" for="email">Student Email</label>
+<input id="email" type="email" placeholder="Enter your email">
+<label class="field-label" for="password">Password</label>
+<input id="password" type="password" placeholder="Create a password">
+<button onclick="signup()" class="login-submit">Create Student Account</button>
+<p class="login-footer">Already registered? <a href="#" onclick="showSection('login'); return false;">Go to login</a></p>
+</div>
+</div>
+</div>
+
+<!-- EVENTS -->
+<div id="events" class="section">
+<div class="section-title">
+<h2>Available Events</h2>
+</div>
+<div id="eventsList" class="grid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+<div class="section-title">
+<h2>Event Questions</h2>
+</div>
+<div id="questionBox"></div>
+<br>
+<button onclick="nextQuestion()">Next</button>
+</div>
+
+<!-- CODING TASK -->
+<div id="coding" class="section">
+<div class="section-title">
+<h2>Coding Task</h2>
+</div>
+<div class="container">
+<h3 id="codingEventTitle"></h3>
+<p id="codingTaskText"></p>
+<textarea id="codingSubmission" placeholder="Write your solution or approach here"></textarea>
+<button onclick="submitCodingTask()">Submit Coding Task</button>
+</div>
+</div>
+
+<!-- MY LEARNING -->
+<div id="learning" class="section">
+<div class="section-title">
+<h2>My Learning</h2>
+<p>View your completed activities, assessment history, and certificates.</p>
+</div>
+<div id="learningList" class="grid"></div>
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certificate" class="section">
+<div class="certificate-container">
+<div class="certificate-sheet">
+<div class="certificate-layout">
+<div class="certificate-side">
+
+</div>
+<div class="certificate-main">
+<div class="certificate-topline">
+<div class="certificate-seal">☀</div>
+<div class="certificate-brand">
+<h1><span class="accent">ADITYA</span> <span class="primary">UNIVERSITY</span></h1>
+<div class="certificate-address">Aditya Nagar, ADB Road, Surampalem-533 437, Kakinada Dist, A.P, India.</div>
+<div class="certificate-badges">
+<span class="certificate-badge">UGC</span>
+<span class="certificate-badge">NAAC A+</span>
+<span class="certificate-badge">NBA</span>
+<span class="certificate-badge">NIRF</span>
+</div>
+</div>
+</div>
+
+<div class="certificate-body">
+<div class="certificate-script">Academic Distinction Record</div>
+<div class="certificate-line">This certificate is presented to</div>
+<div id="certName" class="certificate-name"></div>
+<div class="certificate-line">for participating in the</div>
+<div id="certEvent" class="certificate-event">Event Name</div>
+<div id="certOrganizer" class="certificate-organizer">Organized by Department of AI &amp; ML</div>
+<div id="certDate" class="certificate-date">Date</div>
+</div>
+
+<div class="certificate-signatures">
+<div class="signature-block">
+<div class="signature-mark">AWR</div>
+<div class="signature-name">Dr. M. Ramakrishna Reddy</div>
+<div class="signature-role">Exam Officer</div>
+</div>
+<div class="signature-block">
+<div class="signature-mark">M. Subha</div>
+<div class="signature-name">M.F.M. Subrahmanyam</div>
+<div class="signature-role">Controller</div>
+</div>
+<div class="signature-block">
+<div class="signature-mark">Vivek</div>
+<div class="signature-name">Dr. M.V. Venkatesh</div>
+<div class="signature-role">Head of the Department</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<center>
+<button onclick="downloadCertificate()" class="download-btn">Download Certificate</button>
+</center>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="section">
+<div class="auth-shell">
+<div class="auth-card">
+<h2>Admin Sign In</h2>
+<p>Login with your administrator account to manage events, quizzes, and contests.</p>
+<label class="field-label" for="adminLoginEmail">Admin Email</label>
+<input id="adminLoginEmail" type="email" placeholder="Enter admin email">
+<label class="field-label" for="adminLoginPassword">Password</label>
+<input id="adminLoginPassword" type="password" placeholder="Enter password">
+<button onclick="adminLogin()" class="auth-submit">Admin Login</button>
+<p id="adminLoginStatus" class="status-text"></p>
+</div>
+<div class="auth-card">
+<h2>Admin Registration</h2>
+<p>Create an administrator account for managing campus activities from this portal.</p>
+<label class="field-label" for="adminSignupName">Admin Name</label>
+<input id="adminSignupName" placeholder="Enter admin name">
+<label class="field-label" for="adminSignupEmail">Admin Email</label>
+<input id="adminSignupEmail" type="email" placeholder="Enter admin email">
+<label class="field-label" for="adminSignupPassword">Password</label>
+<input id="adminSignupPassword" type="password" placeholder="Create password">
+<button onclick="adminSignup()" class="auth-submit">Create Admin Account</button>
+<p id="adminSignupStatus" class="status-text"></p>
+</div>
+</div>
+
+<div id="adminPanel" style="display:none">
+<div class="admin-shell">
+<div class="admin-hero">
+<h2>Administrator Control Center</h2>
+<p>Use the AI workspace to generate a quiz event or contest event from a topic prompt, then publish it directly for students. Admins can add new events, review generated questions, and delete outdated events from one place.</p>
+</div>
+
+<div class="admin-grid">
+<div class="admin-panel-card">
+<div class="admin-tools">
+<h3>Question and Contest Builder</h3>
+<p>The admin can generate starter content and then directly edit or enter questions and contest tasks before publishing the event.</p>
+<label class="field-label" for="aiPrompt">Topic or Prompt</label>
+<textarea id="aiPrompt" placeholder="Example: Create an AI quiz on machine learning basics for second year students"></textarea>
+<div class="admin-two-col">
+<div>
+<label class="field-label" for="aiMode">AI Output Type</label>
+<select id="aiMode">
+<option value="quiz">Quiz Event</option>
+<option value="contest">Contest Event</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="eventDate">Event Date</label>
+<input id="eventDate" type="date">
+</div>
+</div>
+<div class="admin-two-col">
+<div>
+<label class="field-label" for="aiDifficulty">Difficulty</label>
+<select id="aiDifficulty">
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="aiQuestionCount">Question Count</label>
+<select id="aiQuestionCount">
+<option value="15">15 Questions</option>
+<option value="10">10 Questions</option>
+<option value="5">5 Questions</option>
+</select>
+</div>
+</div>
+</div>
+<button onclick="generateEventWithAI()" class="auth-submit">Generate With AI</button>
+</div>
+
+<h3>Publish Event</h3>
+<div class="admin-two-col">
+<div>
+<label class="field-label" for="eventName">Event Name</label>
+<input id="eventName" placeholder="Event Name">
+</div>
+<div>
+<label class="field-label" for="eventCode">Class Code</label>
+<input id="eventCode" placeholder="Class Code">
+</div>
+</div>
+
+<div class="admin-two-col">
+<div>
+<label class="field-label" for="eventType">Event Type</label>
+<select id="eventType">
+<option value="quiz">Quiz</option>
+<option value="code">Contest</option>
+<option value="bug">Bug Fixing</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="eventDepartment">Department / Organizer</label>
+<input id="eventDepartment" placeholder="Department of AI & ML">
+</div>
+</div>
+
+<label class="field-label" for="eventDesc">Description</label>
+<textarea id="eventDesc" placeholder="Description"></textarea>
+
+<label class="field-label" for="eventLink">Quiz / Contest Link</label>
+<input id="eventLink" placeholder="Paste any quiz or contest link here">
+
+<label class="field-label" for="generatedQuestionsEditor">Manual / Editable Questions</label>
+<textarea id="generatedQuestionsEditor" placeholder="Admin can type questions manually here or edit generated questions before adding the event."></textarea>
+
+<label class="field-label" for="generatedTaskEditor">Manual / Editable Contest Task</label>
+<textarea id="generatedTaskEditor" placeholder="Admin can type a coding contest or bug task manually here or edit generated content before adding the event."></textarea>
+
+<div class="admin-actions">
+<button onclick="addEvent()" class="auth-submit">Add Event</button>
+<button onclick="clearAdminBuilder()" class="secondary-btn">Clear Form</button>
+</div>
+</div>
+
+<div class="admin-panel-card">
+<h3>Published Events</h3>
+<p>Admins can remove events at any time. Students will only see currently published events.</p>
+<div id="adminEvents" class="admin-event-list"></div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="app.js"></script>
+<script type="text/plain" data-disabled-script="legacy-inline">
+
+const protectedSections=["events","learning","quiz","coding","certificate"]
+
+function getUsers(){
+return JSON.parse(localStorage.getItem("users"))||[]
+}
+
+function getAdmins(){
+return JSON.parse(localStorage.getItem("admins"))||[]
+}
+
+function getLoggedUser(){
+return JSON.parse(localStorage.getItem("loggedUser"))
+}
+
+function isLoggedIn(){
+return !!getLoggedUser() && sessionStorage.getItem("sessionActive")==="true"
+}
+
+function isAdminAuthenticated(){
+return sessionStorage.getItem("adminAuthenticated")==="true"
+}
+
+function requireLogin(targetSection){
+if(isLoggedIn()) return true
+alert("Please login first to open this page.")
+showSection("login", true)
+if(targetSection){
+sessionStorage.setItem("postLoginSection",targetSection)
+}
+return false
+}
+
+function escapeHTML(value){
+return String(value ?? "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/\"/g,"&quot;")
+.replace(/'/g,"&#39;")
+}
+
+function updateNavigation(){
+let loggedIn=isLoggedIn()
+loginNavBtn.style.display=loggedIn ? "none" : "inline-block"
+signupNavBtn.style.display=loggedIn ? "none" : "inline-block"
+logoutNavBtn.style.display=loggedIn ? "inline-block" : "none"
+eventsNavBtn.disabled=!loggedIn
+learningNavBtn.disabled=!loggedIn
+adminNavBtn.disabled=false
+}
+
+function logout(){
+localStorage.removeItem("loggedUser")
+localStorage.removeItem("currentEvent")
+sessionStorage.removeItem("sessionActive")
+sessionStorage.removeItem("postLoginSection")
+sessionStorage.removeItem("adminAuthenticated")
+if(typeof adminPanel!=="undefined") adminPanel.style.display="none"
+updateNavigation()
+alert("Logged out successfully")
+showSection("home", true)
+}
+
+// SECTION SWITCH
+function showSection(id, skipAuthCheck=false){
+if(!skipAuthCheck && protectedSections.includes(id) && !requireLogin(id)) return
+if(id=="admin" && !isAdminAuthenticated() && isLoggedIn()){
+alert("Students do not have access to the admin page. Please logout before opening the admin portal.")
+return
+}
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"))
+document.getElementById(id).classList.add("active")
+if(id=="events") loadEvents()
+if(id=="learning") loadLearning()
+if(id=="admin" && !sessionStorage.getItem("adminAuthenticated")){
+adminPanel.style.display="none"
+}
+if(id=="admin"){
+document.querySelector("#admin .auth-shell").style.display="grid"
+adminLoginStatus.innerText=""
+adminSignupStatus.innerText=""
+}
+}
+
+// USER SYSTEM
+function signup(){
+let userName=document.getElementById("name").value.trim()
+let userEmail=document.getElementById("email").value.trim().toLowerCase()
+let userPassword=document.getElementById("password").value.trim()
+let users=getUsers()
+if(!userName || !userEmail || !userPassword){
+alert("Please fill all signup fields")
+return
+}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail)){
+alert("Please enter a valid email address")
+return
+}
+if(userPassword.length<6){
+alert("Password must be at least 6 characters")
+return
+}
+if(users.some(u=>u.email===userEmail)){
+alert("An account with this email already exists")
+return
+}
+users.push({name:userName,email:userEmail,password:userPassword})
+localStorage.setItem("users",JSON.stringify(users))
+alert("Signup successful")
+showSection("login")
+}
+
+function login(){
+let users=getUsers()
+let loginEmailValue=document.getElementById("loginEmail").value.trim().toLowerCase()
+let loginPasswordValue=document.getElementById("loginPassword").value.trim()
+let user=users.find(u=>u.email==loginEmailValue && u.password==loginPasswordValue)
+if(!user){ loginError.innerText="Invalid login"; return }
+loginError.innerText=""
+localStorage.setItem("loggedUser",JSON.stringify(user))
+sessionStorage.setItem("sessionActive","true")
+sessionStorage.removeItem("adminAuthenticated")
+updateNavigation()
+alert("Login success")
+let nextSection=sessionStorage.getItem("postLoginSection") || "events"
+sessionStorage.removeItem("postLoginSection")
+showSection(nextSection, true)
+}
+
+// EVENTS
+function loadEvents(){
+if(!requireLogin("events")) return
+let events=JSON.parse(localStorage.getItem("events"))||[]
+let container=document.getElementById("eventsList")
+container.innerHTML=""
+if(events.length===0){
+container.innerHTML=`
+<div class="event-card">
+<h3>No Events Available</h3>
+<p>There are currently no active events published on the portal.</p>
+</div>`
+return
+}
+events.forEach((e,i)=>{
+container.innerHTML+=`
+<div class="event-card">
+<h3>${escapeHTML(e.name)}</h3>
+<p><b>Type:</b> ${escapeHTML(e.type)}</p>
+<p>${escapeHTML(e.date)}</p>
+<p><b>Organizer:</b> ${escapeHTML(e.department || "Department of AI & ML")}</p>
+<p>${escapeHTML(e.desc)}</p>
+<button onclick="registerEvent(${i})">Register</button>
+</div>`
+})
+}
+
+function registerEvent(index){
+if(!requireLogin("events")) return
+let events=JSON.parse(localStorage.getItem("events"))
+let event=events[index]
+if(!event){
+alert("Event not found")
+return
+}
+let code=prompt("Enter Class Code")
+if(code!=event.code){ alert("Invalid Code"); return }
+localStorage.setItem("currentEvent",JSON.stringify(event))
+startQuiz()
+}
+
+// QUESTIONS
+let allQuestions={
+quiz:[
+{q:"HTML stands for?",a:"Hyper Text Markup Language",o:["Hyper Tool","Hyper Text Markup Language","Home Tool"]},
+{q:"CSS used for?",a:"Styling",o:["Logic","Styling","Database"]}
+],
+code:[
+{q:"Which is JS framework?",a:"React",o:["React","HTML","CSS"]},
+{q:"Backend language?",a:"Node.js",o:["Node.js","Bootstrap","Figma"]}
+],
+bug:[
+{q:"Error in console.logg()?",a:"Extra g",o:["Missing ;","Extra g","Wrong syntax"]},
+{q:"Syntax error?",a:"Missing bracket",o:["Slow code","Missing bracket","Design issue"]}
+]
+};
+
+let aiGeneratedQuestions=[]
+let aiGeneratedCodingTask=""
+let questions=[],qIndex=0,score=0;
+
+function createQuestionOptions(correctAnswer, distractors){
+let options=[correctAnswer,...distractors.slice(0,3)]
+for(let i=options.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1))
+let temp=options[i]
+options[i]=options[j]
+options[j]=temp
+}
+return options
+}
+
+function normalizeTopicText(value){
+return value
+.replace(/create/gi,"")
+.replace(/generate/gi,"")
+.replace(/make/gi,"")
+.replace(/an event/gi,"")
+.replace(/event/gi,"")
+.replace(/for students/gi,"")
+.replace(/for student/gi,"")
+.trim()
+}
+
+function toTitleCase(text){
+return text.replace(/\w\S*/g,word=>word.charAt(0).toUpperCase()+word.slice(1).toLowerCase())
+}
+
+function getTopicWords(topic){
+return topic
+.split(/[^a-zA-Z0-9]+/)
+.map(word=>word.trim())
+.filter(Boolean)
+}
+
+function createAIQuizQuestions(topic, difficulty, count){
+let topicTitle=toTitleCase(topic)
+let words=getTopicWords(topicTitle)
+let focusWord=words[0] || topicTitle
+let complexityLabel=difficulty==="advanced" ? "advanced" : difficulty==="intermediate" ? "practical" : "basic"
+
+let bank=[
+{
+q:`What is the main focus of ${topicTitle}?`,
+a:`Understanding the ${complexityLabel} concepts of ${topicTitle}`,
+o:createQuestionOptions(
+`Understanding the ${complexityLabel} concepts of ${topicTitle}`,
+[
+`Ignoring the core ideas of ${topicTitle}`,
+`Using ${topicTitle} only for attendance`,
+`Avoiding any application of ${topicTitle}`
+]
+)
+},
+{
+q:`Which learning outcome best matches a ${topicTitle} event?`,
+a:`Building knowledge and confidence in ${topicTitle}`,
+o:createQuestionOptions(
+`Building knowledge and confidence in ${topicTitle}`,
+[
+`Removing all practice from ${topicTitle}`,
+`Avoiding teamwork in ${topicTitle}`,
+`Limiting students to unrelated topics`
+]
+)
+},
+{
+q:`Why should students participate in a ${topicTitle} ${difficulty} quiz?`,
+a:`To improve understanding, reasoning, and application skills`,
+o:createQuestionOptions(
+`To improve understanding, reasoning, and application skills`,
+[
+`To skip all preparation`,
+`To avoid topic-based practice`,
+`To reduce academic engagement`
+]
+)
+},
+{
+q:`Which statement is most relevant to ${focusWord} in this event?`,
+a:`${focusWord} is a core concept connected to ${topicTitle}`,
+o:createQuestionOptions(
+`${focusWord} is a core concept connected to ${topicTitle}`,
+[
+`${focusWord} is unrelated to ${topicTitle}`,
+`${focusWord} is used only for event registration`,
+`${focusWord} is excluded from the learning objective`
+]
+)
+},
+{
+q:`What should a student be able to do after completing the ${topicTitle} activity?`,
+a:`Explain key ideas and apply them in academic situations`,
+o:createQuestionOptions(
+`Explain key ideas and apply them in academic situations`,
+[
+`Memorize unrelated facts only`,
+`Avoid solving any topic-based problem`,
+`Ignore the event objectives`
+]
+)
+},
+{
+q:`What makes ${topicTitle} important for university students?`,
+a:`It connects theory, practice, and problem solving`,
+o:createQuestionOptions(
+`It connects theory, practice, and problem solving`,
+[
+`It removes the need for learning`,
+`It is only useful for printing certificates`,
+`It has no academic value`
+]
+)
+}
+]
+
+return bank.slice(0,count).map(item=>({q:item.q,a:item.a,o:item.o}))
+}
+
+function createAIContestTask(topic, difficulty){
+let topicTitle=toTitleCase(topic)
+let scope=difficulty==="advanced" ? "an optimized and scalable" : difficulty==="intermediate" ? "a practical and efficient" : "a clear and beginner-friendly"
+return `Create ${scope} solution for a contest on ${topicTitle}. Define the problem statement, inputs, expected outputs, constraints, algorithm steps, sample test cases, and evaluation criteria. Students should explain their logic before presenting the final solution.`
+}
+
+function createAITitle(topic, mode){
+let topicTitle=toTitleCase(topic)
+if(mode==="contest") return `${topicTitle} Innovation Contest`
+return `${topicTitle} Quiz Challenge`
+}
+
+function createAIDescription(topic, mode, difficulty){
+let topicTitle=toTitleCase(topic)
+if(mode==="contest"){
+return `An AI-generated ${difficulty} contest on ${topicTitle} designed to test creativity, technical thinking, problem solving, and practical implementation skills.`
+}
+return `An AI-generated ${difficulty} quiz on ${topicTitle} designed to improve subject knowledge, critical thinking, and academic engagement.`
+}
+
+function buildPreviewText(){
+let lines=[]
+if(aiGeneratedQuestions.length){
+lines.push("Questions:")
+aiGeneratedQuestions.forEach((item,index)=>{
+lines.push(`${index+1}. ${item.q}`)
+lines.push(`Answer: ${item.a}`)
+lines.push(`Options: ${item.o.join(", ")}`)
+})
+}
+if(aiGeneratedCodingTask){
+if(lines.length) lines.push("")
+lines.push("Contest Task:")
+lines.push(aiGeneratedCodingTask)
+}
+generatedPreview.value=lines.join("\n")
+}
+
+// QUIZ START
+function startQuiz(){
+if(!requireLogin("quiz")) return
+let event=JSON.parse(localStorage.getItem("currentEvent"))
+if(!event){
+alert("Please register for an event first")
+showSection("events", true)
+return
+}
+questions=(event.questions && event.questions.length)?event.questions:allQuestions[event.type]
+qIndex=0;score=0;
+showSection("quiz")
+loadQuestion()
+}
+
+function loadQuestion(){
+let q=questions[qIndex]
+questionBox.innerHTML=`<h3>${q.q}</h3>`
+q.o.forEach(o=>{
+questionBox.innerHTML+=`<br><input type="radio" name="opt" value="${o}"> ${o}`
+})
+}
+
+function nextQuestion(){
+let selected=document.querySelector('input[name="opt"]:checked')
+if(selected && selected.value==questions[qIndex].a) score++
+qIndex++
+if(qIndex<questions.length) loadQuestion()
+else {
+let event=JSON.parse(localStorage.getItem("currentEvent"))
+if(event.codingTask && (event.type==="code" || event.type==="bug")){
+showCodingTask()
+}else{
+finishQuiz()
+}
+}
+}
+
+function showCodingTask(){
+if(!requireLogin("coding")) return
+let event=JSON.parse(localStorage.getItem("currentEvent"))
+if(!event){
+alert("Please register for an event first")
+showSection("events", true)
+return
+}
+codingEventTitle.innerText=event.name
+codingTaskText.innerText=event.codingTask
+codingSubmission.value=""
+showSection("coding")
+}
+
+function submitCodingTask(){
+if(!codingSubmission.value.trim()){
+alert("Please enter your coding solution")
+return
+}
+finishQuiz()
+}
+
+// FINISH
+function finishQuiz(){
+let user=JSON.parse(localStorage.getItem("loggedUser"))
+let event=JSON.parse(localStorage.getItem("currentEvent"))
+if(!user || !event){
+alert("Your session expired. Please login again.")
+logout()
+return
+}
+let displayName=(user && user.name) ? user.name : "Name Not Available"
+certName.innerText=displayName
+certEvent.innerText=event.name + " ("+event.type.toUpperCase()+")"
+certOrganizer.innerText="Organized by " + (event.department || "Department of AI & ML")
+certDate.innerText=formatCertificateDate(new Date())
+saveCertificate(user,event)
+showSection("certificate")
+}
+
+function saveCertificate(user,event){
+if(!user || !event) return
+let certificates=JSON.parse(localStorage.getItem("certificates"))||[]
+let exists=certificates.find(c=>c.email==user.email && c.eventName==event.name && c.type==event.type)
+if(!exists){
+certificates.push({
+name:user.name,
+email:user.email,
+eventName:event.name,
+type:event.type,
+department:event.department || "Department of AI & ML",
+date:new Date().toDateString()
+})
+localStorage.setItem("certificates",JSON.stringify(certificates))
+}
+}
+
+function loadLearning(){
+let user=JSON.parse(localStorage.getItem("loggedUser"))
+let certificates=JSON.parse(localStorage.getItem("certificates"))||[]
+learningList.innerHTML=""
+
+if(!isLoggedIn() || !user){
+learningList.innerHTML=`
+<div class="event-card">
+<h3>Login Required</h3>
+<p>Please login to view your learning history and certificates.</p>
+</div>`
+return
+}
+
+let myCertificates=certificates.filter(c=>c.email==user.email)
+
+if(myCertificates.length===0){
+learningList.innerHTML=`
+<div class="event-card">
+<h3>No Records Available</h3>
+<p>Your completed events and certificates will appear here after successful participation.</p>
+</div>`
+return
+}
+
+myCertificates.forEach((item,index)=>{
+learningList.innerHTML+=`
+<div class="event-card">
+<h3>${escapeHTML(item.eventName)}</h3>
+<p><b>Student:</b> ${escapeHTML(item.name || "Student Name")}</p>
+<p><b>Activity:</b> ${escapeHTML(item.type)}</p>
+<p><b>Issued:</b> ${escapeHTML(item.date)}</p>
+<button onclick="openCertificate(${index})">View Certificate</button>
+</div>`
+})
+}
+
+function openCertificate(index){
+if(!requireLogin("certificate")) return
+let user=JSON.parse(localStorage.getItem("loggedUser"))
+let certificates=JSON.parse(localStorage.getItem("certificates"))||[]
+let myCertificates=certificates.filter(c=>c.email==user.email)
+let cert=myCertificates[index]
+if(!cert) return
+certName.innerText=cert.name || (user && user.name) || "Name Not Available"
+certEvent.innerText=cert.eventName + " ("+cert.type.toUpperCase()+")"
+certOrganizer.innerText="Organized by " + (cert.department || "Department of AI & ML")
+certDate.innerText=formatCertificateDate(cert.date)
+showSection("certificate")
+}
+
+function formatCertificateDate(value){
+let dateObj=value instanceof Date ? value : new Date(value)
+if(isNaN(dateObj.getTime())) return "Date"
+let day=dateObj.getDate()
+let month=dateObj.toLocaleString("en-US",{month:"long"})
+let year=dateObj.getFullYear()
+return `${day} ${month} ${year}`
+}
+
+// ADMIN
+function adminSignup(){
+let adminName=adminSignupName.value.trim()
+let adminEmail=adminSignupEmail.value.trim().toLowerCase()
+let adminPassword=adminSignupPassword.value.trim()
+let admins=getAdmins()
+
+adminSignupStatus.style.color="#b42318"
+
+if(!adminName || !adminEmail || !adminPassword){
+adminSignupStatus.innerText="Please fill all admin registration fields"
+return
+}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail)){
+adminSignupStatus.innerText="Please enter a valid admin email"
+return
+}
+if(adminPassword.length<6){
+adminSignupStatus.innerText="Admin password must be at least 6 characters"
+return
+}
+if(admins.some(admin=>admin.email===adminEmail)){
+adminSignupStatus.innerText="Admin account already exists for this email"
+return
+}
+
+admins.push({
+name:adminName,
+email:adminEmail,
+password:adminPassword
+})
+localStorage.setItem("admins",JSON.stringify(admins))
+adminSignupStatus.style.color="#117a37"
+adminSignupStatus.innerText="Admin account created successfully"
+adminSignupName.value=""
+adminSignupEmail.value=""
+adminSignupPassword.value=""
+}
+
+function adminLogin(){
+if(isLoggedIn() && !isAdminAuthenticated()){
+adminLoginStatus.style.color="#b42318"
+adminLoginStatus.innerText="Logout from the student account before signing in as admin"
+return
+}
+let adminEmail=adminLoginEmail.value.trim().toLowerCase()
+let adminPassword=adminLoginPassword.value.trim()
+let admins=getAdmins()
+let admin=admins.find(item=>item.email===adminEmail && item.password===adminPassword)
+
+adminLoginStatus.style.color="#b42318"
+
+if(!admin){
+adminLoginStatus.innerText="Invalid admin login"
+return
+}
+
+sessionStorage.setItem("adminAuthenticated","true")
+sessionStorage.setItem("adminName",admin.name)
+adminPanel.style.display="block"
+document.querySelector("#admin .auth-shell").style.display="grid"
+adminLoginStatus.style.color="#117a37"
+adminLoginStatus.innerText=`Welcome, ${admin.name}`
+loadAdminEvents()
+}
+
+function generateEventWithAI(){
+if(sessionStorage.getItem("adminAuthenticated")!=="true"){
+alert("Admin login required")
+return
+}
+let rawPrompt=aiPrompt.value.trim()
+let mode=aiMode.value
+let difficulty=aiDifficulty.value
+let questionCount=parseInt(aiQuestionCount.value,10)
+
+if(!rawPrompt){
+alert("Please enter a prompt for AI event generation")
+return
+}
+
+let type=mode==="contest" ? "code" : "quiz"
+let topicName=normalizeTopicText(rawPrompt)
+
+if(!topicName){
+topicName="General Campus Topic"
+}
+
+let prompt=topicName.toLowerCase()
+if(mode==="contest" || prompt.includes("contest") || prompt.includes("challenge") || prompt.includes("hackathon") || prompt.includes("coding") || prompt.includes("programming") || prompt.includes("developer")){
+type="code"
+}
+else if(prompt.includes("bug") || prompt.includes("debug") || prompt.includes("fix")){
+type="bug"
+}
+
+let title=type==="bug" ? `${toTitleCase(topicName)} Bug Fixing Workshop` : createAITitle(topicName, type==="code" ? "contest" : "quiz")
+let description=type==="bug"
+? `An AI-generated ${difficulty} bug fixing event on ${toTitleCase(topicName)} designed to help students identify, analyze, and resolve technical issues in a structured way.`
+: createAIDescription(topicName, type==="code" ? "contest" : "quiz", difficulty)
+
+aiGeneratedQuestions=createAIQuizQuestions(topicName, difficulty, Math.max(3,Math.min(questionCount,5)))
+
+if(type==="code"){
+aiGeneratedCodingTask=createAIContestTask(topicName, difficulty)
+}
+else if(type==="bug"){
+aiGeneratedCodingTask=`Debug a ${difficulty} level program related to ${toTitleCase(topicName)}. Identify the issue, explain the root cause, correct the logic, and describe the final expected output with test cases.`
+}
+else{
+aiGeneratedCodingTask=""
+}
+
+let codePrefix=type==="quiz" ? "QUIZ" : type==="code" ? "CODE" : "BUG"
+let randomCode=codePrefix + Math.floor(1000 + Math.random()*9000)
+
+eventName.value=title
+eventType.value=type
+eventCode.value=randomCode
+eventDesc.value=description + " Generated from admin AI mode using the topic: " + topicName + "."
+eventDepartment.value="Department of AI & ML"
+buildPreviewText()
+
+alert("The original AI builder generated topic-based event details, questions, and task content successfully")
+}
+
+function addEvent(){
+if(sessionStorage.getItem("adminAuthenticated")!=="true"){
+alert("Admin login required")
+return
+}
+let events=JSON.parse(localStorage.getItem("events"))||[]
+if(!eventName.value.trim() || !eventDate.value || !eventCode.value.trim() || !eventDesc.value.trim()){
+alert("Please fill all event details")
+return
+}
+events.push({
+name:eventName.value,
+date:eventDate.value,
+type:eventType.value,
+code:eventCode.value,
+desc:eventDesc.value,
+department:eventDepartment.value.trim() || "Department of AI & ML",
+questions:aiGeneratedQuestions.length ? aiGeneratedQuestions : allQuestions[eventType.value],
+codingTask:aiGeneratedCodingTask
+})
+localStorage.setItem("events",JSON.stringify(events))
+aiGeneratedQuestions=[]
+aiGeneratedCodingTask=""
+generatedPreview.value=""
+loadAdminEvents()
+clearAdminBuilder(false)
+}
+
+function loadAdminEvents(){
+if(sessionStorage.getItem("adminAuthenticated")!=="true") return
+let events=JSON.parse(localStorage.getItem("events"))||[]
+adminEvents.innerHTML=""
+if(events.length===0){
+adminEvents.innerHTML=`<p>No events added yet.</p>`
+return
+}
+events.forEach((e,index)=>{
+adminEvents.innerHTML+=`
+<div class="admin-event-item">
+<h4>${escapeHTML(e.name)}</h4>
+<p><b>Type:</b> ${escapeHTML(e.type)}</p>
+<p><b>Date:</b> ${escapeHTML(e.date)}</p>
+<p><b>Code:</b> ${escapeHTML(e.code)}</p>
+<p><b>Organizer:</b> ${escapeHTML(e.department || "Department of AI & ML")}</p>
+<p>${escapeHTML(e.desc)}</p>
+<button onclick="deleteEvent(${index})" class="secondary-btn">Delete Event</button>
+</div>`
+})
+}
+
+function deleteEvent(index){
+if(sessionStorage.getItem("adminAuthenticated")!=="true"){
+alert("Admin login required")
+return
+}
+let events=JSON.parse(localStorage.getItem("events"))||[]
+if(index<0 || index>=events.length) return
+let removedEvent=events[index]
+events.splice(index,1)
+localStorage.setItem("events",JSON.stringify(events))
+
+let currentEvent=JSON.parse(localStorage.getItem("currentEvent"))
+if(currentEvent && removedEvent && currentEvent.name===removedEvent.name && currentEvent.code===removedEvent.code){
+localStorage.removeItem("currentEvent")
+}
+
+loadAdminEvents()
+loadEvents()
+alert("Event deleted successfully")
+}
+
+function clearAdminBuilder(clearGenerated=true){
+eventName.value=""
+eventDate.value=""
+eventCode.value=""
+eventDesc.value=""
+eventDepartment.value=""
+aiPrompt.value=""
+eventType.value="quiz"
+aiMode.value="quiz"
+aiDifficulty.value="beginner"
+aiQuestionCount.value="5"
+if(clearGenerated){
+aiGeneratedQuestions=[]
+aiGeneratedCodingTask=""
+generatedPreview.value=""
+}
+}
+
+updateNavigation()
+
+</script>
+
+</body>
+</html>

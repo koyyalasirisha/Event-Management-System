@@ -1,0 +1,529 @@
+{
+  "students": [
+    {
+      "id": "stu_52ca6f54367c4e4d",
+      "name": "Sirisha",
+      "email": "sirisha@gmail.com",
+      "passwordHash": "1ef7ab1998c19e818ceeeb7918999b8a:b27a3e950fa503763d99e4172172626cef277f081a3364ccedd959bda04943dff1e5e3228471129ef6366518bceea75c3ba35a60520a70dcea0b5ba80b27a43f",
+      "createdAt": "2026-04-05T08:10:42.845Z"
+    },
+    {
+      "id": "stu_c51d53dc502fc17d",
+      "name": "Student One",
+      "email": "student1@example.com",
+      "passwordHash": "f34ebfd4023e43bc4b5bccf41b8216b3:58addd6d059cbf4389e0c9b4331f65b54847bcdd70279ec4ed685aae96d92953d1df7dd83e771ca5c5caef65096caa69b07f68ee8f113c8bc268bc5d30eae209",
+      "createdAt": "2026-04-05T12:03:23.430Z"
+    }
+  ],
+  "admins": [
+    {
+      "id": "adm_1442d549966b9c13",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "passwordHash": "a29a3c03179609af95484f036cfb1604:167f03fb848d8a682f4453264e583f0e838e3f45093806eed8d1138f1ead05897aa5e2dd5e03956a0f36d2cac72fa5227a48ce11afe9597d119228967738fbe1",
+      "createdAt": "2026-04-05T08:11:45.345Z"
+    },
+    {
+      "id": "adm_246524eb32e3fc65",
+      "name": "Admin One",
+      "email": "admin1@example.com",
+      "passwordHash": "c58f880811f56050932ebe0849c125b1:8bd59462774bb349a893d3c29fa84143b90addd675856325206e76534602384e69b3af6786257ee6592ac4abea74402bd551fb5affcbb7bb69fc527074a183da",
+      "createdAt": "2026-04-05T12:03:43.627Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_cbfff1670bfba368",
+      "name": "Javascript Quiz Challenge",
+      "date": "2026-04-24",
+      "type": "quiz",
+      "code": "1234",
+      "desc": "An AI-generated intermediate quiz on Javascript designed to improve subject knowledge, critical thinking, and academic engagement. Generated from backend AI mode using the topic: JavaScript.",
+      "department": "Department of AI & ML",
+      "questions": [
+        {
+          "q": "What is the main focus of Javascript?",
+          "a": "Understanding the practical concepts of Javascript",
+          "o": [
+            "Avoiding any application of Javascript",
+            "Understanding the practical concepts of Javascript",
+            "Ignoring the core ideas of Javascript",
+            "Using Javascript only for attendance"
+          ]
+        },
+        {
+          "q": "Which learning outcome best matches a Javascript event?",
+          "a": "Building knowledge and confidence in Javascript",
+          "o": [
+            "Building knowledge and confidence in Javascript",
+            "Removing all practice from Javascript",
+            "Avoiding teamwork in Javascript",
+            "Limiting students to unrelated topics"
+          ]
+        },
+        {
+          "q": "Why should students participate in a Javascript intermediate quiz?",
+          "a": "To improve understanding, reasoning, and application skills",
+          "o": [
+            "To skip all preparation",
+            "To avoid topic-based practice",
+            "To improve understanding, reasoning, and application skills",
+            "To reduce academic engagement"
+          ]
+        },
+        {
+          "q": "Which statement is most relevant to Javascript in this event?",
+          "a": "Javascript is a core concept connected to Javascript",
+          "o": [
+            "Javascript is unrelated to Javascript",
+            "Javascript is a core concept connected to Javascript",
+            "Javascript is excluded from the learning objective",
+            "Javascript is used only for event registration"
+          ]
+        },
+        {
+          "q": "What should a student be able to do after completing the Javascript activity?",
+          "a": "Explain key ideas and apply them in academic situations",
+          "o": [
+            "Memorize unrelated facts only",
+            "Avoid solving any topic-based problem",
+            "Ignore the event objectives",
+            "Explain key ideas and apply them in academic situations"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T08:12:45.766Z",
+      "createdBy": "adm_1442d549966b9c13"
+    },
+    {
+      "id": "evt_f328a075c5f54961",
+      "name": "Html Tags Quiz Challenge",
+      "date": "2026-04-21",
+      "type": "quiz",
+      "code": "1234",
+      "desc": "An AI-generated beginner quiz on Html Tags designed to improve subject knowledge, critical thinking, and academic engagement. Generated from backend AI mode using the topic: HTML Tags.",
+      "department": "Department of AI & ML",
+      "questions": [
+        {
+          "q": "What is the main focus of Html Tags?",
+          "a": "Understanding the basic concepts of Html Tags",
+          "o": [
+            "Avoiding any application of Html Tags",
+            "Understanding the basic concepts of Html Tags",
+            "Using Html Tags only for attendance",
+            "Ignoring the core ideas of Html Tags"
+          ]
+        },
+        {
+          "q": "Which learning outcome best matches a Html Tags event?",
+          "a": "Building knowledge and confidence in Html Tags",
+          "o": [
+            "Avoiding teamwork in Html Tags",
+            "Building knowledge and confidence in Html Tags",
+            "Limiting students to unrelated topics",
+            "Removing all practice from Html Tags"
+          ]
+        },
+        {
+          "q": "Why should students participate in a Html Tags beginner quiz?",
+          "a": "To improve understanding, reasoning, and application skills",
+          "o": [
+            "To avoid topic-based practice",
+            "To improve understanding, reasoning, and application skills",
+            "To reduce academic engagement",
+            "To skip all preparation"
+          ]
+        },
+        {
+          "q": "Which statement is most relevant to Html in this event?",
+          "a": "Html is a core concept connected to Html Tags",
+          "o": [
+            "Html is excluded from the learning objective",
+            "Html is unrelated to Html Tags",
+            "Html is a core concept connected to Html Tags",
+            "Html is used only for event registration"
+          ]
+        },
+        {
+          "q": "What should a student be able to do after completing the Html Tags activity?",
+          "a": "Explain key ideas and apply them in academic situations",
+          "o": [
+            "Explain key ideas and apply them in academic situations",
+            "Ignore the event objectives",
+            "Avoid solving any topic-based problem",
+            "Memorize unrelated facts only"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T08:23:57.691Z",
+      "createdBy": "adm_1442d549966b9c13"
+    },
+    {
+      "id": "evt_e39ec23e6eb0ad29",
+      "name": "Tokens Quiz Challenge",
+      "date": "2026-04-15",
+      "type": "quiz",
+      "code": "1234",
+      "desc": "An AI-generated beginner quiz on Tokens designed to improve subject knowledge, critical thinking, and academic engagement. Generated from backend AI mode using the topic: Tokens.",
+      "department": "Department of AI & ML",
+      "questions": [
+        {
+          "q": "What are tokens in Java?",
+          "a": "Smallest individual units in a program",
+          "o": [
+            "Errors in program",
+            "Smallest individual units in a program",
+            "Only keywords",
+            "Only variables"
+          ]
+        },
+        {
+          "q": "Which of the following is NOT a Java token?",
+          "a": "Comments",
+          "o": [
+            "Keywords",
+            "Identifiers",
+            "Comments",
+            "Operators"
+          ]
+        },
+        {
+          "q": "Which of the following is a valid identifier?",
+          "a": "_value",
+          "o": [
+            "123name",
+            "class",
+            "_value",
+            "int"
+          ]
+        },
+        {
+          "q": "Which type of token is '+' in Java?",
+          "a": "Operator",
+          "o": [
+            "Identifier",
+            "Keyword",
+            "Operator",
+            "Literal"
+          ]
+        },
+        {
+          "q": "Which of the following is a keyword in Java?",
+          "a": "int",
+          "o": [
+            "main",
+            "System",
+            "int",
+            "println"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T09:02:00.184Z",
+      "createdBy": "adm_1442d549966b9c13"
+    },
+    {
+      "id": "evt_35d0e2c9f6d6108e",
+      "name": "Web Development Quiz",
+      "date": "2026-04-20",
+      "type": "quiz",
+      "code": "QUIZ1234",
+      "desc": "Manual quiz event created by admin.",
+      "department": "Department of AI & ML",
+      "externalLink": "https://example.com/quiz",
+      "questions": [
+        {
+          "q": "What does HTML stand for?",
+          "a": "Hyper Text Markup Language",
+          "o": [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Tool Modern Language"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T12:28:31.879Z",
+      "createdBy": "adm_246524eb32e3fc65"
+    },
+    {
+      "id": "evt_f1455d29698fb87c",
+      "name": "Web Development Quiz",
+      "date": "2026-04-20",
+      "type": "quiz",
+      "code": "QUIZ1234",
+      "desc": "Manual quiz event created by admin.",
+      "department": "Department of AI & ML",
+      "externalLink": "https://example.com/quiz",
+      "questions": [
+        {
+          "q": "What does HTML stand for?",
+          "a": "Hyper Text Markup Language",
+          "o": [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Tool Modern Language"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T12:31:15.322Z",
+      "createdBy": "adm_246524eb32e3fc65"
+    },
+    {
+      "id": "evt_c982491a20e3112a",
+      "name": "Web Development Quiz",
+      "date": "2026-04-20",
+      "type": "quiz",
+      "code": "QUIZ1234",
+      "desc": "Manual quiz event created by admin.",
+      "department": "Department of AI & ML",
+      "externalLink": "https://example.com/quiz",
+      "questions": [
+        {
+          "q": "What does HTML stand for?",
+          "a": "Hyper Text Markup Language",
+          "o": [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Tool Modern Language"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T13:12:41.418Z",
+      "createdBy": "adm_246524eb32e3fc65"
+    },
+    {
+      "id": "evt_2f40727d09d1fc78",
+      "name": "Web Development Quiz",
+      "date": "2026-04-20",
+      "type": "quiz",
+      "code": "QUIZ1234",
+      "desc": "Manual quiz event created by admin.",
+      "department": "Department of AI & ML",
+      "externalLink": "https://example.com/quiz",
+      "questions": [
+        {
+          "q": "What does HTML stand for?",
+          "a": "Hyper Text Markup Language",
+          "o": [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Tool Modern Language"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T13:21:30.889Z",
+      "createdBy": "adm_246524eb32e3fc65"
+    },
+    {
+      "id": "evt_5dd0f9448723a4ac",
+      "name": "Web Development Quiz",
+      "date": "2026-04-20",
+      "type": "quiz",
+      "code": "QUIZ1234",
+      "desc": "Manual quiz event created by admin.",
+      "department": "Department of AI & ML",
+      "externalLink": "https://example.com/quiz",
+      "questions": [
+        {
+          "q": "What does HTML stand for?",
+          "a": "Hyper Text Markup Language",
+          "o": [
+            "Hyper Text Markup Language",
+            "Home Tool Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Tool Modern Language"
+          ]
+        }
+      ],
+      "codingTask": "",
+      "createdAt": "2026-04-05T13:30:20.275Z",
+      "createdBy": "adm_246524eb32e3fc65"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert_aba84b6d4d5e46c3",
+      "studentId": "stu_52ca6f54367c4e4d",
+      "name": "Sirisha",
+      "eventId": "evt_cbfff1670bfba368",
+      "eventName": "Javascript Quiz Challenge",
+      "type": "quiz",
+      "department": "Department of AI & ML",
+      "date": "2026-04-05T08:13:31.436Z"
+    },
+    {
+      "id": "cert_3552de02f1e73a5d",
+      "studentId": "stu_52ca6f54367c4e4d",
+      "name": "Sirisha",
+      "eventId": "evt_f328a075c5f54961",
+      "eventName": "Html Tags Quiz Challenge",
+      "type": "quiz",
+      "department": "Department of AI & ML",
+      "date": "2026-04-05T08:24:38.607Z"
+    },
+    {
+      "id": "cert_c429f3e23c104557",
+      "studentId": "stu_52ca6f54367c4e4d",
+      "name": "Sirisha",
+      "eventId": "evt_e39ec23e6eb0ad29",
+      "eventName": "Tokens Quiz Challenge",
+      "type": "quiz",
+      "department": "Department of AI & ML",
+      "date": "2026-04-05T09:03:31.179Z"
+    },
+    {
+      "id": "cert_503784ba34517471",
+      "studentId": "stu_c51d53dc502fc17d",
+      "name": "Student One",
+      "eventId": "evt_e39ec23e6eb0ad29",
+      "eventName": "Tokens Quiz Challenge",
+      "type": "quiz",
+      "department": "Department of AI & ML",
+      "date": "2026-04-05T12:32:28.886Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "admin.adm_1442d549966b9c13.1775376707607.bdbbdfd41c33e0e1caafbfa1.24c1eb984ee94d45a232c3ea37c057bb5d1a6478fb13e56150f30b44261a8e5d",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:11:47.607Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775377194747.54d48695266a07ba9e6c719f.f75bb25a3c7e395b8b75d750c764a66cb8da62af8e229eb7d9533931172240a5",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:19:54.748Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775377795786.9cfffcf923b9b698d5e8a5c6.72394b915bb3b60cc81f3a5da24b824b47d6e56a6e9ae377ed2f4dbbfd1e184b",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:29:55.786Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775378484612.c19e0b638317e664f6617aa0.72bd6427a213dd28118214750a8cce2d3068ca83db74b5abefbf9f607a3dbfd6",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:41:24.612Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775378598626.6e738b3d637ce461139c0f3b.7db02fe67ec7d07f5e7d678f6b1760b58697033cce49319f200d7378c916e9a9",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:43:18.626Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775378710933.d56a5de3fd87e471c3cce3d8.e7feddc370635d7b0a4dbab2000af6be5b0e283da9500937588ffaabf40f787c",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:45:10.933Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775378937357.5498428cff34ee1933db2550.43d132eb9af9a7d16e1457d323907c02f2ebffade8a9dc553a530be256373db0",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:48:57.357Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775379082902.bfde030ae6264faf7f658fdd.5ed0f1dda89214f6fa3c2e58e30628cdb7e42c3fbdb3f2794557db19d0f0e7aa",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:51:22.902Z"
+    },
+    {
+      "token": "admin.adm_1442d549966b9c13.1775379396204.a19ab1fea768ec75b6bcc623.fcac560c12fcd5d0d57cf1ea8c90cabb38473fde25ea834c4592543eb954b632",
+      "role": "admin",
+      "userId": "adm_1442d549966b9c13",
+      "createdAt": "2026-04-05T08:56:36.204Z"
+    },
+    {
+      "token": "student.stu_52ca6f54367c4e4d.1775379757451.3fac3c7db35d8cee325e9835.d8ceb596d1d60e1c4517467e3d2e86fbc6eadef2199c2fc0306c289318793945",
+      "role": "student",
+      "userId": "stu_52ca6f54367c4e4d",
+      "createdAt": "2026-04-05T09:02:37.451Z"
+    },
+    {
+      "token": "student.stu_52ca6f54367c4e4d.1775379884865.497e1217669779a1f6013488.69c114e3c1480b25ba78dfd70870eae9fcaf77f70d40b2258982e6a7528c72e7",
+      "role": "student",
+      "userId": "stu_52ca6f54367c4e4d",
+      "createdAt": "2026-04-05T09:04:44.865Z"
+    },
+    {
+      "token": "student.stu_52ca6f54367c4e4d.1775388919590.fbb4d9bb8e323387d512b150.e556220412ea9faf58332eb8a61011126cdf4a2779daf1325902607e27c56f14",
+      "role": "student",
+      "userId": "stu_52ca6f54367c4e4d",
+      "createdAt": "2026-04-05T11:35:19.598Z"
+    },
+    {
+      "token": "student.stu_c51d53dc502fc17d.1775390614553.0f3e92b51514b2029ccb77aa.bc633be71eefb9c166d3898743e8c2328b284d58dc380b91bc0ba2b3dc30a604",
+      "role": "student",
+      "userId": "stu_c51d53dc502fc17d",
+      "createdAt": "2026-04-05T12:03:34.555Z"
+    },
+    {
+      "token": "admin.adm_246524eb32e3fc65.1775390631486.ae74915cdfa9216879d22d89.02381d9d7094f5f96a56b4ab97c476fcc1ffc4c631cd5fb5b56f2c170eaee02e",
+      "role": "admin",
+      "userId": "adm_246524eb32e3fc65",
+      "createdAt": "2026-04-05T12:03:51.486Z"
+    },
+    {
+      "token": "admin.adm_246524eb32e3fc65.1775391345574.f6543372fef475d29230715c.a2c81b97017c6d762f4277f671f8236284f06a2b4de7538e53e9e1d524392416",
+      "role": "admin",
+      "userId": "adm_246524eb32e3fc65",
+      "createdAt": "2026-04-05T12:15:45.574Z"
+    },
+    {
+      "token": "student.stu_c51d53dc502fc17d.1775391376390.05a888259df475baf6d8a727.3832fe55aadbd0d78b1f3c2915e2a306b867f8190dfd341a9615f1518bfc903c",
+      "role": "student",
+      "userId": "stu_c51d53dc502fc17d",
+      "createdAt": "2026-04-05T12:16:16.390Z"
+    },
+    {
+      "token": "student.stu_c51d53dc502fc17d.1775391587686.3ed11a802227ca95fb259d5a.e2de4e7f39c2bc3c758d5107086a0b5c2eb1840ee992c908a15cdc204f44b1b7",
+      "role": "student",
+      "userId": "stu_c51d53dc502fc17d",
+      "createdAt": "2026-04-05T12:19:47.686Z"
+    },
+    {
+      "token": "student.stu_c51d53dc502fc17d.1775391717889.79e177d940d121843a7a059d.e6559c4486b7bbca043a45e2cdecfdeae51c743da6aed99fda62a5bb22298d6d",
+      "role": "student",
+      "userId": "stu_c51d53dc502fc17d",
+      "createdAt": "2026-04-05T12:21:57.890Z"
+    },
+    {
+      "token": "admin.adm_246524eb32e3fc65.1775391870114.c9ed76ac722bfccfc204362d.25b74c75dad805e71ec410b83caeabb3d38241464a268d798f5ed9a606cf7c98",
+      "role": "admin",
+      "userId": "adm_246524eb32e3fc65",
+      "createdAt": "2026-04-05T12:24:30.114Z"
+    },
+    {
+      "token": "student.stu_c51d53dc502fc17d.1775391977647.4b04b2710a97759bef1d4bf5.3438ef13a8fb64cc1967049b8f09398f76a74a86a5a769164cbcdd928504ee2c",
+      "role": "student",
+      "userId": "stu_c51d53dc502fc17d",
+      "createdAt": "2026-04-05T12:26:17.647Z"
+    },
+    {
+      "token": "admin.adm_246524eb32e3fc65.1775391989217.2ef01b205f0dbb1bb7aaa8db.a08debe22d62cac28a806e48404f8b15f96fa2701ae6c405a3d8c3e182c57d16",
+      "role": "admin",
+      "userId": "adm_246524eb32e3fc65",
+      "createdAt": "2026-04-05T12:26:29.217Z"
+    },
+    {
+      "token": "admin.adm_246524eb32e3fc65.1775392105669.a46e2b1caad1a852df917936.3809f96cc7d8d262d3571f1fe9ce51d1121293cc95d927030aa9102cb2b9141c",
+      "role": "admin",
+      "userId": "adm_246524eb32e3fc65",
+      "createdAt": "2026-04-05T12:28:25.669Z"
+    }
+  ]
+}
